@@ -1,0 +1,21 @@
+Cluster,Segment,Peringkat,NoItem,NamaItem,Jenis,Frekuensi_Transaksi,Total_Qty,Total_Penjualan
+0,Pelanggan Bernilai Tinggi,1,WP6,Ring WP 6x18,JE,113,612.0,387500.0
+0,Pelanggan Bernilai Tinggi,2,WVC15,Injector cleaner 150ml wealthy,ALTCLNR,98,102.0,7125000.0
+0,Pelanggan Bernilai Tinggi,3,ORBF3,Oli Rem BF3 Prestone Bening,JE,98,148.75,3833550.0
+0,Pelanggan Bernilai Tinggi,4,FNM05,Mur FN M.05,JE,95,347.0,263000.0
+0,Pelanggan Bernilai Tinggi,5,OCM,Oli Castrol Magnatec,JE,88,88.25,34096250.0
+1,Pelanggan Bernilai Rendah / Sudah Lama Tidak Bertransaksi,1,OSHSN,Oli Shell Helix HX7,JE,14,14.0,4560000.0
+1,Pelanggan Bernilai Rendah / Sudah Lama Tidak Bertransaksi,2,ORBF3,Oli Rem BF3 Prestone Bening,JE,13,21.0,523000.0
+1,Pelanggan Bernilai Rendah / Sudah Lama Tidak Bertransaksi,3,OAC,Oli Toyota,JE,10,10.38,3063575.0
+1,Pelanggan Bernilai Rendah / Sudah Lama Tidak Bertransaksi,4,MPYO,Pulpy Orange,JE,8,10.0,68500.0
+1,Pelanggan Bernilai Rendah / Sudah Lama Tidak Bertransaksi,5,WP6,Ring WP 6x18,JE,8,33.0,16500.0
+2,Pelanggan Bernilai Menengah / Sudah Lama Tidak Bertransaksi,1,ORBF3,Oli Rem BF3 Prestone Bening,JE,54,97.5,2419000.0
+2,Pelanggan Bernilai Menengah / Sudah Lama Tidak Bertransaksi,2,WP6,Ring WP 6x18,JE,51,233.0,119500.0
+2,Pelanggan Bernilai Menengah / Sudah Lama Tidak Bertransaksi,3,OSHSN,Oli Shell Helix HX7,JE,45,44.75,14604500.0
+2,Pelanggan Bernilai Menengah / Sudah Lama Tidak Bertransaksi,4,OTGR,Oli Spirax S2 G90,JE,41,99.2,5020900.0
+2,Pelanggan Bernilai Menengah / Sudah Lama Tidak Bertransaksi,5,KBL,Kabel,JE,39,80.5,364500.0
+3,Pelanggan Frekuensi Rendah / Relatif Baru Bertransaksi,1,WVC15,Injector cleaner 150ml wealthy,ALTCLNR,31,31.0,2272000.0
+3,Pelanggan Frekuensi Rendah / Relatif Baru Bertransaksi,2,OSHSN,Oli Shell Helix HX7,JE,24,24.25,9392500.0
+3,Pelanggan Frekuensi Rendah / Relatif Baru Bertransaksi,3,FO,Filter Oli avanza,ALTTYOTA,22,22.0,1075000.0
+3,Pelanggan Frekuensi Rendah / Relatif Baru Bertransaksi,4,KBL,Kabel,JE,20,95.5,380500.0
+3,Pelanggan Frekuensi Rendah / Relatif Baru Bertransaksi,5,OT1030,Oli Toyota 10w/40,JE,18,18.0,6837000.0
