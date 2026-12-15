@@ -10,7 +10,7 @@ Proyek ini bertujuan mengelompokkan pelanggan Bengkel Trust Auto Care and Servic
 
 Alur kerja yang sudah dikerjakan hingga saat ini:
 1. **Eksplorasi Data (`EDA.ipynb`)** — memeriksa struktur tabel, *missing values*, duplikasi, tren jumlah transaksi per tahun, dan distribusi nominal transaksi.
-2. **Preprocessing & Baseline Modeling (`preprocessing.ipynb`)** — membangun dataset RFM tingkat pelanggan, menangani *skewness* dan skala fitur, mengevaluasi jumlah cluster optimal (`K = 2..10`), melatih model baseline **K-Means (`K = 4`)**, menguji stabilitas & *outlier*, serta mengekspor hasil segmentasi final.
+2. **Preprocessing, Baseline Modeling & Analisis Segmen (`preprocessing.ipynb`)** — membangun dataset RFM tingkat pelanggan, menangani *skewness* dan skala fitur, mengevaluasi jumlah cluster optimal (`K = 2..10`), melatih model **K-Means (`K = 4`)**, menguji stabilitas & *outlier*, melabeli 4 segmen, serta menganalisis **rata-rata nilai transaksi** dan **pola pembelian sparepart** per segmen (`TBLServiceItemDt.xlsx` + `TBLItem.xlsx`).
 
 ---
 
@@ -27,20 +27,23 @@ Alur kerja yang sudah dikerjakan hingga saat ini:
 | :--- | :--- | :--- | :--- |
 | **`dataset_rfm_pelanggan.csv`** | `418 × 5` | **Input utama untuk Modeling.** Berisi fitur RFM mentah (sebelum log-transform & scaling) per pelanggan. | **Tim Modeling** (eksperimen algoritma lain, tuning hyperparameter, perbandingan model). |
 | **`hasil_segmentasi_pelanggan.csv`** | `418 × 6` | Output baseline `K-Means (K=4)` dengan kolom `Cluster` (`0–3`), sebelum pelabelan nama segmen. | **Tim Modeling / Evaluasi** untuk membandingkan hasil cluster baseline. |
-| **`profil_cluster_final.csv`** | `4 × 8` | Ringkasan statistik (jumlah pelanggan, rata-rata, dan median R, F, M) untuk masing-masing cluster `0–3`. | **Tim Evaluasi / Bisnis** untuk melihat profil numerik tiap kelompok. |
+| **`profil_cluster_final.csv`** | `4 × 8` | Ringkasan statistik RFM dasar (jumlah pelanggan, rata-rata, dan median R, F, M) untuk masing-masing cluster `0–3`. | **Tim Evaluasi / Bisnis** untuk melihat profil numerik dasar tiap kelompok. |
+| **`profil_segmen_lengkap.csv`** | `4 × 20` | **Ringkasan karakteristik lengkap per segmen:** RFM, rata-rata & median nilai transaksi per servis, proporsi belanja sparepart, rata-rata item/servis, `Top_3_Sparepart`, dan `Top_3_Kategori_Item`. | **Tim Evaluasi / Bisnis / Dashboard** untuk analisis karakteristik tiap segmen secara menyeluruh. |
+| **`pola_sparepart_per_segmen.csv`** | `20 × 9` | **Top 5 sparepart per segmen** (`NoItem`, `NamaItem`, `Jenis`, `Frekuensi_Transaksi`, `Total_Qty`, `Total_Penjualan`). | **Tim Evaluasi / Dashboard** untuk melihat pola pembelian sparepart per segmen. |
 | **`customer_segmentation_final.csv`** | `418 × 7` | **Output final siap pakai** yang sudah memuat kolom `Cluster` dan `Segment` (label interpretasi bisnis). | **Tahap Selanjutnya** (Dashboard, CRM/Marketing, Rekomendasi Bisnis). |
 
 ### C. Data Mentah (`.xlsx`)
 Data mentah berada di root folder. Berikut perannya dalam pipeline saat ini:
-* **Digunakan langsung untuk membentuk RFM di `preprocessing.ipynb`:**
-  * `TBLService.xlsx` (`8.234` baris, `28` kolom) — sumber transaksi servis (`2013-07-27` s.d. `2026-07-22`). Hanya **`2.993`** transaksi yang memiliki `NoPelanggan` valid.
+* **Digunakan langsung di `preprocessing.ipynb`:**
+  * `TBLService.xlsx` (`8.234` baris, `28` kolom) — sumber transaksi servis (`2013-07-27` s.d. `2026-07-22`). Hanya **`2.993`** transaksi yang memiliki `NoPelanggan` valid (`SubTotalItem` & `SubTotalJasa` juga dipakai untuk proporsi belanja sparepart).
   * `TBLPelanggan.xlsx` (`424` baris, `15` kolom) — data master pelanggan untuk melengkapi `NamaPelanggan`.
-* **Dimuat & dinormalisasi ID-nya di `preprocessing.ipynb`, tetapi belum dijadikan fitur RFM (peluang *feature engineering* lanjutan):**
+  * `TBLServiceItemDt.xlsx` (`27.447` baris, `8` kolom) — detail penjualan sparepart per `NoService` (`12.765` baris cocok dengan `2.610` transaksi dari `402` pelanggan bersegmen).
+  * `TBLItem.xlsx` (`8.725 × 33`) — master item/sparepart (`NamaItem`, `Jenis`, `16` kategori unik).
+* **Dimuat & dinormalisasi ID-nya di `preprocessing.ipynb` (peluang *feature engineering* lanjutan):**
   * `TBLServiceJasaDt.xlsx` (`13.626 × 7`) — detail jasa servis (kunci relasi: `NoService`).
-  * `TBLServiceItemDtFifo.xlsx` (`28.659 × 6`) — detail pemakaian sparepart/item (kunci relasi: `NoTransaksi` ↔ `NoService`, dan `NoItem`).
-  * `TBLItem.xlsx` (`8.725 × 33`) — master item/sparepart (kunci relasi: `NoItem`).
+  * `TBLServiceItemDtFifo.xlsx` (`28.659 × 6`) — detail pemakaian item berbasis harga pokok FIFO (kunci relasi: `NoTransaksi` ↔ `NoService`, dan `NoItem`).
 * **Tabel mentah tambahan di folder / dieksplorasi di `EDA.ipynb`:**
-  * `TBLPenjualanHeader.xlsx` (`2.191 × 24` — hanya `51` baris memiliki `NoPelanggan`), `TBLPembelianHeader.xlsx` (`4.757 × 23`), `TBLPenjualanDetail.xlsx`, `TBLKendaraan.xlsx`, dan `TBLServiceItemDt.xlsx`.
+  * `TBLPenjualanHeader.xlsx` (`2.191 × 24` — hanya `51` baris memiliki `NoPelanggan`), `TBLPembelianHeader.xlsx` (`4.757 × 23`), `TBLPenjualanDetail.xlsx`, dan `TBLKendaraan.xlsx`.
 
 > **Penting terkait Git:** Sesuai isi `.gitignore`, seluruh file `*.xlsx` dan `*.csv` **tidak di-track oleh Git**. Pastikan data mentah `.xlsx` atau hasil `.csv` dibagikan melalui penyimpanan tim (mis. Google Drive), lalu jalankan ulang `preprocessing.ipynb` jika ingin menghasilkan ulang seluruh file `.csv`.
 
@@ -93,15 +96,15 @@ Model baseline yang digunakan saat ini adalah **`KMeans(n_clusters=4, random_sta
 
 ## 5. Panduan untuk Tahap Selanjutnya (Bisnis / Dashboard / Deployment)
 
-Untuk tim yang mengerjakan **interpretasi segmen, strategi promosi/retensi, atau pembuatan dashboard**, gunakan file **`customer_segmentation_final.csv`** (berisi seluruh `418` pelanggan dengan kolom `NoPelanggan`, `NamaPelanggan`, `Recency`, `Frequency`, `Monetary`, `Cluster`, `Segment`) dan **`profil_cluster_final.csv`**.
+Untuk tim yang mengerjakan **interpretasi segmen, strategi promosi/retensi, atau pembuatan dashboard**, gunakan file **`customer_segmentation_final.csv`** (`418` pelanggan), **`profil_segmen_lengkap.csv`** (ringkasan lengkap RFM, rata-rata transaksi, dan pola pembelian sparepart), **`pola_sparepart_per_segmen.csv`** (Top 5 sparepart per segmen), serta **`profil_cluster_final.csv`**.
 
-### Profil 4 Segmen Pelanggan (Baseline K = 4)
-| Cluster | Label `Segment` | Jumlah (%) | Median Recency (Hari) | Median Frequency | Median Monetary (Rp) | Rata-rata Silhouette |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| **0** | `Pelanggan Bernilai Tinggi` | 89 (21,29%) | 626,0 | 15,0 | 22.355.500 | 0,3848 |
-| **1** | `Pelanggan Bernilai Rendah / Sudah Lama Tidak Bertransaksi` | 118 (28,23%) | 3.847,0 | 1,0 | 575.500 | 0,4383 |
-| **2** | `Pelanggan Bernilai Menengah / Sudah Lama Tidak Bertransaksi` | 97 (23,21%) | 3.111,0 | 5,0 | 4.260.500 | 0,3346 |
-| **3** | `Pelanggan Frekuensi Rendah / Relatif Baru Bertransaksi` | 114 (27,27%) | 864,0 | 2,0 | 2.279.000 | 0,3921 |
+### Profil 4 Segmen Pelanggan (K-Means, K = 4)
+| Cluster | Label `Segment` | Jumlah (%) | Median Recency (Hari) | Median Frequency | Rata-rata Nilai Transaksi (Rp) | Proporsi Sparepart | Top 3 Sparepart |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **0** | `Pelanggan Bernilai Tinggi` | 89 (21,29%) | 626,0 | 15,0 | 1.878.860 | 65,21% | `Ring WP 6x18`, `Injector cleaner 150ml wealthy`, `Oli Rem BF3 Prestone Bening` |
+| **1** | `Pelanggan Bernilai Rendah / Sudah Lama Tidak Bertransaksi` | 118 (28,23%) | 3.847,0 | 1,0 | 612.996 | 67,01% | `Oli Shell Helix HX7`, `Oli Rem BF3 Prestone Bening`, `Oli Toyota` |
+| **2** | `Pelanggan Bernilai Menengah / Sudah Lama Tidak Bertransaksi` | 97 (23,21%) | 3.111,0 | 5,0 | 1.622.539 | 69,31% | `Oli Rem BF3 Prestone Bening`, `Ring WP 6x18`, `Oli Shell Helix HX7` |
+| **3** | `Pelanggan Frekuensi Rendah / Relatif Baru Bertransaksi` | 114 (27,27%) | 864,0 | 2,0 | 1.790.642 | 64,38% | `Injector cleaner 150ml wealthy`, `Oli Shell Helix HX7`, `Filter Oli avanza` |
 
 ---
 
@@ -116,8 +119,10 @@ pip install pandas numpy matplotlib seaborn scikit-learn openpyxl
 ### Langkah Reproduksi
 1. Letakkan seluruh file data mentah `.xlsx` di root direktori proyek (sejajar dengan `preprocessing.ipynb`).
 2. Jalankan seluruh sel di `preprocessing.ipynb` secara berurutan.
-3. Notebook akan otomatis menghasilkan ulang keempat file `.csv`:
+3. Notebook akan otomatis menghasilkan ulang keenam file `.csv`:
    * `dataset_rfm_pelanggan.csv`
    * `hasil_segmentasi_pelanggan.csv`
    * `profil_cluster_final.csv`
    * `customer_segmentation_final.csv`
+   * `profil_segmen_lengkap.csv`
+   * `pola_sparepart_per_segmen.csv`
